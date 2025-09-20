@@ -1,0 +1,505 @@
+<?php 
+	include"config.php";
+	include"header.php";
+if (isset($_GET['q'])) {
+	$q = $_GET['q'];
+	$padding_style = '';
+}else{
+	$q = '';
+	$padding_style = 'margin-bottom: 10%;';
+}
+
+function convertDecimalToFractionString($decNo) {  
+    preg_match('/(\d*)\.(\d*)/',$decNo,$matchedNos);
+    $fraction = '';
+    if ($matchedNos[1]) {
+        $fraction = $matchedNos[1] ." ";
+    }
+    if ($matchedNos[2]==25) {
+        $fraction .= "1/4";
+    }
+    if ($matchedNos[2]==50) {
+        $fraction .= "1/2";
+    }
+    if ($matchedNos[2]==75) {
+        $fraction .= "3/4";
+    }
+    //echo $fraction ."<br />";
+    return $fraction;
+    //print_r($matchedNos);
+}
+
+
+function float2rat($n, $tolerance = 1.e-6) {
+	$h1=1; $h2=0;
+	$k1=0; $k2=1;
+	$b = 1/$n;
+	do {
+		$b = 1/$b;
+		$a = floor($b);
+		$aux = $h1; $h1 = $a*$h1+$h2; $h2 = $aux;
+		$aux = $k1; $k1 = $a*$k1+$k2; $k2 = $aux;
+		$b = $b-$a;
+	} while (abs($n-$h1/$k1) > $n*$tolerance);
+
+	if ($k1 != 1) {
+		return "$h1/$k1";
+	}else{
+		return "$h1";
+	}
+}
+
+
+if ($q == 'get-profile') {
+	try { 
+
+		if (!empty($_POST)) {
+			$hname = $_POST['horsename'];
+		}else{
+			$hname = $_GET['as_values'];
+		}
+
+
+
+		$horseName =  addslashes(preg_replace("/\+/"," ",$hname)); 
+		
+		$horseseq = mysqli_fetch_assoc(mysqli_query($conn,"SELECT horseseq FROM hmaster WHERE HORSENM = '".$horseName."' ORDER BY horseseq DESC LIMIT 1"));
+		
+		$newHorseDetails =  mysqli_query($conn,"SELECT h.HORSENM, h.TRAINERNME,h.SIRE,h.DAM,h.DAMNAT,j.JOCKEYNM,f.*,t.TRAINERNM,t.LISCENCE,d.RACENO as DAYRACENO FROM fhorse5 f LEFT JOIN hmaster h ON f.HORSESEQ=h.HORSESEQ LEFT JOIN jockeys j ON f.JOCKEY=j.JOCKEY LEFT JOIN trainers t ON h.TRAINER=t.TRAINER LEFT JOIN decl d ON f.RACEDATE = d.RACEDATE AND d.HORSESEQ = '".$horseseq['horseseq']."' WHERE f.HORSESEQ='".$horseseq['horseseq']."' AND d.`RACENO_SEA` <> '0' ORDER BY f.RACEDATE DESC");
+
+		$new_horse = array();
+		if ($newHorseDetails->num_rows > 0) {
+			while ($nvalue = mysqli_fetch_assoc($newHorseDetails)){
+				$new_horse[] = $nvalue;
+			}
+		}
+		
+		$oldHorseDetails =  mysqli_query($conn,"SELECT h.HORSENM, h.TRAINERNME,h.SIRE,h.DAM,h.DAMNAT,j.JOCKEYNM,f.*,t.TRAINERNM,t.LISCENCE,d.RACENO as DAYRACENO FROM ofhorse5 f LEFT JOIN hmaster h ON f.HORSESEQ=h.HORSESEQ LEFT JOIN jockeys j ON f.JOCKEY=j.JOCKEY LEFT JOIN trainers t ON h.TRAINER=t.TRAINER LEFT JOIN decl d ON f.RACEDATE = d.RACEDATE AND d.HORSESEQ = '".$horseseq['horseseq']."' WHERE f.HORSESEQ='".$horseseq['horseseq']."' ORDER BY f.RACEDATE DESC;");
+
+		$old_horse = array();
+		if ($oldHorseDetails->num_rows > 0) {
+			while ($ovalue = mysqli_fetch_assoc($oldHorseDetails)){
+				$old_horse[] = $ovalue;
+			}
+		}
+	
+		$horseDetails = array_merge($new_horse,$old_horse);
+	} catch (Exception $err) {
+		// handle catch
+	}
+}
+?>
+<style type="text/css">
+	@media (min-width: 320px) and (max-width: 500px){
+		.text_size {
+			font-size: 8px;
+		}
+
+		#leftArea{
+			padding: 0px !important;
+		}
+      
+      	.download{
+			float: unset !important;
+          	margin-bottom: 10px;
+
+		}
+      
+      	td,th{
+        	padding:4px !important;
+		}
+
+		table{
+			font-size: 10px;
+		}
+      
+	}
+   
+    @media (min-width: 320px) and (max-width: 375px){
+      
+      	td,th{
+        	padding:2px !important;
+		}
+      
+	}
+
+
+</style>
+<div class="container" style="<?php echo $padding_style; ?>;padding-top: 12%;">
+<h2>Performance Profile @ RWITC</h2>
+<form name='horseSearch' method="POST" autocomplete="off" action="performanceProfile.php?q=get-profile">
+	<div class="row">
+		<label class="col-sm-2 text-center form-label">Search Horse</label>
+		<div class="col-sm-4">
+			<input id="horsename" placeholder="Enter Horsename Here" class="form-control" onkeyup="horsedata(this.value)" value="" name="horsename">
+		</div>
+		<div class="col-sm-1">
+			<input type="submit" name="submit" class="form-control btn btn-primary" value="submit" />
+		</div>
+	</div>
+</form>
+</div>
+<br />
+
+<br />
+
+<?php if (isset($horseseq['horseseq']) && count($horseDetails)>0){ ?>
+	<div class="container" style="overflow-x: auto;">
+		<table class="contentTable table table-bordered">
+
+			<tr>
+				<th class='thwhite text-center' colspan="11"><h3><u><?php echo $horseDetails[0]['HORSENM']; ?></u> </h3></th>
+			</tr>
+			<tr>    
+				<th class='thwhite text-center' colspan="11">(<?php echo $horseDetails[0]['SIRE']; ?> - <?php echo $horseDetails[0]['DAM']; ?> <?php echo ($horseDetails[0]['DAMNAT'] != '')? '['.$horseDetails[0]['DAMNAT'].']': ''; ?>)</th>
+				
+			</tr>
+			<?php if ($horseDetails[0]['LISCENCE'] == "A" || $horseDetails[0]['LISCENCE'] == "B") {?>
+			<tr>    
+				<th class='thwhite text-center' colspan="9">Trainer: <?php echo $horseDetails[0]['TRAINERNM']; ?></th>
+			</tr>
+			<?php } ?>
+			<tr>
+				<th class="text-center">VENUE</th>            
+				<th class="text-center">DATE</th>
+				<th class="text-center">RACENO</th>
+				<th class="text-center">JOCKEY</th>
+				<th class="text-center">CLASS</th>
+				<th class="text-center">DISTANCE</th>
+				<th class="text-center">WEIGHT</th>
+				<th class="text-center">PLACING</th>
+				<th class="text-center">TIME</th>
+				<th class="text-center">STAKES</th>
+				<th class="text-center">VIDEO</th>
+			</tr>
+			<?php 
+				$runs = $wins = $seconds = $thirds = $stakes =  $dq =  0;
+				foreach ($horseDetails as $horse) {     
+					echo "<tr>";
+						echo "<td class='text-center'>{$horse['VENUE']}</td>";                    
+						echo "<td class='text-center'>".date("d-m-Y",strtotime($horse['RACEDATE']))."</td>";                    
+						echo "<td class='text-center'><a target='_blank' href='performanceProfile.php?q=result&horseseq={$horseseq['horseseq']}&raceno={$horse['RACENO']}&racedate=".date("Y-m-d",strtotime($horse['RACEDATE']))."'>{$horse['RACENO']}</a></td>";                    
+						echo "<td class='text-center'>{$horse['JOCKEYNM']}</td>"; 
+						echo "<td class='text-center'>{$horse['RACECAT']}</td>"; 
+						echo "<td class='text-center'>{$horse['DISTANCE']} Mtrs</td>";
+						echo "<td class='text-center'>{$horse['WEIGHTCD']}</td>";
+						switch ($horse['PLACING']) {
+											case 0:
+												$horse['PLACING'] ='-';
+												break;                                        
+											case ($horse['PLACING']> 0 && $horse['PLACING'] <= 24):
+												break;
+											case 55:
+												$horse['PLACING'] = 'NDS';
+												break;
+											case 56:
+												$horse['PLACING'] = 'NS';
+												break;
+											case 57:
+												$horse['PLACING'] = 'NPR';
+												break;
+											case 58:
+												$horse['PLACING'] = 'WD';
+												break;
+											case 59:
+												$horse['PLACING'] = 'BO';
+												break;
+											case 60:
+												$horse['PLACING'] = 'DQ';
+												break; 
+											case 61:
+												$horse['PLACING'] = '-';
+												break; 
+										}
+						 if (($horse['PLACING'] > 0 && $horse['PLACING'] <= 24) || $horse['PLACING'] == 60) {
+							 $runs++;
+						 }          
+						 if ($horse['PLACING'] == 1) {
+							 $wins++;
+						 }
+						 if ($horse['PLACING'] == 2) {
+							 $seconds++;
+						 }
+						 if ($horse['PLACING'] == 3) {
+							 $thirds++;
+						 }         
+						echo "<td class='text-center'>{$horse['PLACING']}</td>";                    
+						echo "<td class='text-center'>{$horse['TIMINGMTS']}:{$horse['TIMINGSEC']}:{$horse['TIMINGSECD']}</td>";
+						if ($horse['STAKES'] == 0)  {
+							echo "<td class='text-center'>{$horse['PLASTAKES']}</td>";                    
+							$stakes += $horse['PLASTAKES'];
+						} else { 
+							echo "<td class='text-center'>{$horse['STAKES']}</td>";                    
+							$stakes += $horse['STAKES'];
+						}
+						echo "<td class='text-center'>";
+							try {
+								if (strtotime($horse['RACEDATE']) < strtotime('2015-07-23')) {
+
+									//$data = $videos->getVideoDataByDate($horse['RACEDATE']);
+									$data = array();
+									$race_datass = $horse['RACEDATE'];
+	                                $sql = "SELECT chan,cat FROM videos WHERE racedate='$race_datass'";
+	                                $result = mysqli_query($conn,$sql);
+	                                if(mysqli_num_rows($result) > 0 ){
+	                                    while($reportDet = mysqli_fetch_assoc($result)){
+	                                       $data = $reportDet;
+	                                    }
+	                                } 
+
+									if (isset($data['chan']) && $data['chan'] != '') {
+									
+									 $videoLink =  "<a href=\"http://rwitc.ext.switchmedia.asia/index.php?raceno={$horse['RACENO']}&chan={$data['chan']}&cat={$data['cat']}\"><i class='fas fa-video' style='color:green'></i></a>";
+									  echo $videoLink;
+									}
+								} else {
+									$videoLink =  "<a href=\"https://www.rwitcraces.com/RaceArchives.aspx?d=".date('dmY',strtotime($horse['RACEDATE']))."&rno=".$horse['DAYRACENO']."\"><i class='fas fa-video' style='color:green'></i></a>";
+								  echo $videoLink;
+								}
+								
+							}catch (Exception $err) {
+								echo "-";
+							}  
+							
+						echo "</td>";
+					echo "</tr>";
+				}    
+			?>
+		</table>
+	</div>
+	<br />
+	<div class="container">
+		<table class="contentTable table table-bordered">
+			<tr>
+				<th colspan="5" class="thwhite text-center">Runs Data for <?php echo $horseDetails[0]['HORSENM']; ?></th>
+			</tr>
+			<tr>
+				<th class="text-center">Runs</th>
+				<th class="text-center">Wins</th>
+				<th class="text-center">Second</th>
+				<th class="text-center">Third</th>
+				<th class="text-center">Total Stakes</th>
+			</tr>
+			<tr>
+				<td class="text-center"><?php echo $runs; ?></td>
+				<td class="text-center"><?php echo $wins; ?></td>
+				<td class="text-center"><?php echo $seconds; ?></td>
+				<td class="text-center"><?php echo $thirds; ?></td>
+				<td class="text-center"><?php echo $stakes; ?></td>
+			</tr>
+		</table>
+	</div>
+<?php } else {
+	if ($q == "get-profile") {
+		echo "<table class='contentTable table table-bordered'>";
+			echo "<tr>";
+				echo "<th class='thwhite'><h3>No Records found for the selected horse</h3></th>";
+			echo "</tr>";
+		echo "</table>";
+	}
+} ?>
+
+
+<?php if ($q == "result") {
+	  $raceno = $_GET['raceno'];
+	  $racedate = $_GET['racedate'];
+  		$raceDetails = array();
+	  $raceDetailss = mysqli_query($conn,"SELECT h.HORSENM,h.SIRE,h.DAM,h.OWNERSHIP,t.TRAINERNME,j.JOCKEYNM,f.* FROM fhorse5 f INNER JOIN hmaster h ON f.HORSESEQ=h.HORSESEQ INNER JOIN trainers t ON f.TRAINER=t.TRAINER INNER JOIN jockeys j ON f.JOCKEY=j.JOCKEY WHERE f.RACEDATE='".$racedate."' AND f.RACENO='".$raceno."' ORDER BY f.PLACING ASC;");  
+  	
+  
+  	
+		if ($raceDetailss->num_rows > 0) {
+			while ($ovalue = mysqli_fetch_assoc($raceDetailss)){
+				$raceDetails[] = $ovalue;
+			}
+		}
+  	//echo "<pre>";print_r( $raceDetails);exit;
+	  
+	  if (count($raceDetails)==0) {
+		$raceDetails = mysqli_query($conn,"SELECT h.HORSENM, h.SIRE,h.DAM,h.OWNERSHIP,t.TRAINERNME,j.JOCKEYNM,f.* FROM ofhorse5 f INNER JOIN hmaster h ON f.HORSESEQ=h.HORSESEQ  INNER JOIN trainers t ON f.TRAINER=t.TRAINER INNER JOIN jockeys j ON f.JOCKEY=j.JOCKEY WHERE f.RACEDATE='".$racedate."' AND f.RACENO='".$raceno."' ORDER BY f.PLACING ASC;");
+	  }
+	  $displayDate = date("d-m-Y",strtotime($racedate));     
+	  echo <<< TABLE
+	  <br />
+	  <div class = 'container'>
+		<table class="contentTable table table-bordered">
+			<tr>
+				<th colspan="9" class="thwhite text-center">Race Results for Race No. $raceno run on $displayDate </th>
+			</tr>
+TABLE;
+	  try {
+		$raceNameDetails = mysqli_fetch_assoc(mysqli_query($conn,"SELECT RACENAME,RACETERM,DISTANCE FROM racenm r WHERE r.RACEDATE='".$racedate."' AND r.RACENO='".$raceno."' "));
+		//echo "<pre>";print_r($raceNameDetails);exit;
+		if(!empty($raceNameDetails)){
+			echo "
+					<tr>
+					<th colspan=\"9\" class=\"darkGrey text-center\">
+						{$raceNameDetails['RACENAME']}<br />
+						{$raceNameDetails['RACETERM']}<br />
+						Distance{$raceNameDetails['DISTANCE']}
+					</th>
+				</tr>
+				 ";
+		}
+	  } catch (Exception $err) {
+	  
+	  }
+			
+									
+echo <<< TABLE
+			<tr>
+				<th class='text-center'>Placing</th>
+				<th class='text-center'>Horse</th>
+				<th class='text-center'>Wt</th>
+				<th class='text-center'>Length</th>
+				<th class='text-center'>Trainer</th>
+				<th class='text-center'>Jockey</th>
+				<th class='text-center'>Odds</th>
+				<th class='text-center'>Time</th>
+				<th class='text-center'>Horse Wt</th>                
+			</tr>                  
+TABLE;
+		$voidrace=false;
+		foreach ($raceDetails as $raceResult) {
+			echo "<tr>";
+			switch ($raceResult['PLACING']) {
+				case 0:
+					$raceResult['PLACING'] ='-';
+					break;
+				case ($raceResult['PLACING']> 0 && $raceResult['PLACING'] <= 24):
+					break;
+				case 55:
+					$raceResult['PLACING'] = 'NDS';
+					break;
+				case 56:
+					$raceResult['PLACING'] = 'NS';
+					break;
+				case 57:
+					$raceResult['PLACING'] = 'NPR';
+					break;
+				case 58:
+					$raceResult['PLACING'] = 'WD';
+					break;
+				case 59:
+					$raceResult['PLACING'] = 'BO';
+					break;
+				case 60:
+					$raceResult['PLACING'] = 'DQ';
+					break; 
+				case 61:
+					$raceResult['PLACING'] = '-';
+					break;
+				case 91:
+					$raceResult['PLACING'] = '-';
+					$voidrace = true;
+					break;
+			}
+			echo "<td class='text-center'>{$raceResult['PLACING']}</td>";                                                           
+			echo "<td class='text-center'>
+				<a href='performanceProfile.php?q=get-profile&as_values=".urlencode($raceResult['HORSENM'])."&horseseq={$raceResult['HORSESEQ']}'>{$raceResult['HORSENM']}</a><br />
+				<span style='font-size:10px;'>({$raceResult['SIRE']}-{$raceResult['DAM']})</span>
+			</td>"; 
+			if ($raceResult['WEIGHTCD'] == 0) {
+				 echo "<td class='text-center'>-</td>";
+			} else {                                                                                            
+				echo "<td class='text-center'>{$raceResult['WEIGHTCD']}</td>";
+			}
+			$length = "";
+			switch ($raceResult['LENGTH']) {
+			  case 0: 
+				break;             
+			  case 20: 
+				$length = "DH";
+				break;
+			  case 30: 
+				$length = "Shd";
+				break;    
+			  case 40: 
+				$length = "Hd";
+				break;
+			  case 50: 
+				$length = "nk";
+				break;
+			  case 60:
+				$length .= "NO" . ", ";
+				break;
+			  case 70:
+				$length .= "SN" . ", ";
+				break;
+			  case 80:
+				$length .= "LN" . ", ";
+				break;   
+			  case 90: 
+				$length = "Dist";
+				break;
+			  default:
+				$length = convertDecimalToFractionString($raceResult['LENGTH']);
+				break;    
+			}
+			echo "<td class='text-center'>$length</td>";
+			echo "<td class='text-center'>{$raceResult['TRAINERNME']}</td>";
+			echo "<td class='text-center'>{$raceResult['JOCKEYNM']}</td>";
+			if ($raceResult['BKM1ODDS'] == 0 && $raceResult['BKM2ODDS'] == 0) {
+				echo "<td class='text-center'>--</td>"; 
+			}  else {
+				echo "<td class='text-center'>{$raceResult['BKM1ODDS']}/{$raceResult['BKM2ODDS']}</td>";     
+			}                                                        
+			If ($raceResult['TIMINGMTS']== 0 && $raceResult['TIMINGSEC']==0 && $raceResult['TIMINGSECD']==0) {
+					echo "<td class='text-center'>-</td>"; 
+			} else {
+				if ($raceResult['TIMINGSEC'] < 10 )
+					$raceResult['TIMINGSEC'] = "0".$raceResult['TIMINGSEC'];
+				if ($raceResult['TIMINGSECD'] < 10 )
+					$raceResult['TIMINGSECD'] = "0".$raceResult['TIMINGSECD'];                                        
+				echo "<td class='text-center'>{$raceResult['TIMINGMTS']}:{$raceResult['TIMINGSEC']}:{$raceResult['TIMINGSECD']}</td>";                                             
+			}
+			 if ($raceResult['HORSEWT'] <100)
+				$raceResult['HORSEWT'] = "NR";
+			 echo "<td class='text-center'>{$raceResult['HORSEWT']}</td>";             
+		echo "</tr>"; 
+		}
+		if ($voidrace) {
+			echo '<tr>';
+				echo '<td colspan="9"><b>This race has been declared Null & Void</b></td>';
+			echo '</tr>';
+		}
+		echo "</table>";
+		echo "</div>";
+} ?>
+
+
+<?php include 'footer.php'; ?>
+
+
+
+
+
+<link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+<script>
+	function horsedata(value){
+		$.ajax({
+			url: 'getdata.php?route=performanceProfile&letter='+value,
+			success: function(json) {
+
+				var obj = JSON.parse(json)
+				const arr = [];
+				$.each(obj, function(index1,value1) {
+					arr.push(value1['hname']);
+				});
+
+
+				$( "#horsename" ).autocomplete({
+					source: arr
+				});
+			}
+		});
+	}
+	$( "#horsename" ).autocomplete({
+		select: function( event, ui ) {
+			var hname = ui.item['label'];
+			console.log(hname);
+			$("#horsename").val(hname);
+		}
+	});
+</script>

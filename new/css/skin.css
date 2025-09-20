@@ -1,0 +1,37 @@
+.raceCardSection .jcarousel-skin-tango .jcarousel-container-horizontal { width: 450px; padding: 0 45px; clear:both;}
+.raceCardSection .jcarousel-skin-tango .jcarousel-clip { overflow: hidden; }
+.raceCardSection .jcarousel-skin-tango .jcarousel-clip-horizontal { width:  450px; }
+.raceCardSection .jcarousel-skin-tango .jcarousel-item { width: 450px; }
+.raceCardSection .jcarousel-skin-tango .jcarousel-item-horizontal { margin-left: 0; margin-right: 10px; }
+.raceCardSection .jcarousel-skin-tango .jcarousel-item-placeholder { background: #fff; color: #000; }
+.raceCardSection .jcarousel-skin-tango .jcarousel-next-horizontal { position: absolute; top: 43px; right: 0; width: 27px; height: 55px; cursor: pointer; background: transparent url(../images/rc-next.png) no-repeat 0 0; }
+.raceCardSection .jcarousel-skin-tango .jcarousel-next-disabled-horizontal { cursor: default; background: transparent url(../images/rc-next-disabled.png) no-repeat 0 0; }
+.raceCardSection .jcarousel-skin-tango .jcarousel-prev-horizontal {  position: absolute; top: 43px; left: 0; width: 27px; height: 55px; cursor: pointer; background: transparent url(../images/rc-prev.png) no-repeat 0 0; }
+.raceCardSection .jcarousel-skin-tango .jcarousel-prev-disabled-horizontal {  cursor: default; background: transparent url(../images/rc-prev-disabled.png) no-repeat 0 0; }
+
+
+.videos .jcarousel-skin-tango { clear: both; }
+.videos .jcarousel-skin-tango .jcarousel-container-horizontal { width: 310px; padding: 0 45px; }
+.videos .jcarousel-skin-tango .jcarousel-clip { overflow: hidden; }
+.videos .jcarousel-skin-tango .jcarousel-clip-horizontal { width:  310px; }
+.videos .jcarousel-skin-tango .jcarousel-item { width: 140px; }
+.videos .jcarousel-skin-tango .jcarousel-item-horizontal { margin-left: 0; }
+.videos .jcarousel-skin-tango .jcarousel-item-placeholder { background: #fff; color: #000; }
+.videos .jcarousel-skin-tango .jcarousel-next-horizontal { position: absolute; top: 5px; right: 5px; width: 24px; height: 55px; cursor: pointer; background: transparent url(../images/rc-next.png) no-repeat 0 0; }
+.videos .jcarousel-skin-tango .jcarousel-next-disabled-horizontal { cursor: default; background: transparent url(../images/rc-next-disabled.png) no-repeat 0 0; }
+.videos .jcarousel-skin-tango .jcarousel-prev-horizontal {  position: absolute; top: 5px; left: 5px; width: 24px; height: 55px; cursor: pointer; background: transparent url(../images/rc-prev.png) no-repeat 0 0; }
+.videos .jcarousel-skin-tango .jcarousel-prev-disabled-horizontal {  cursor: default; background: transparent url(../images/rc-prev-disabled.png) no-repeat 0 0; }
+
+/*#horseList li  img { width: 150px;}*/
+.horses .jcarousel-skin-tango { clear: both;  }
+.horses .jcarousel-skin-tango .jcarousel-container-horizontal { width: 215px; margin: 0 5px; }
+.horses .jcarousel-skin-tango .jcarousel-clip { overflow: hidden; }
+.horses .jcarousel-skin-tango .jcarousel-clip-horizontal { width:  215px; }
+.horses .jcarousel-skin-tango .jcarousel-item { width: 215px;  }
+.horses .jcarousel-skin-tango .jcarousel-item img { width: 215px;}
+.horses .jcarousel-skin-tango .jcarousel-item-horizontal { margin-left: 0; }
+.horses .jcarousel-skin-tango .jcarousel-item-placeholder { background: #fff; color: #000; }
+.horses .jcarousel-skin-tango .jcarousel-next-horizontal { position: absolute; top: 55px; right: 5px; width: 24px; height: 55px; cursor: pointer; background: transparent url(../images/derby/rc-next.png) no-repeat 0 0; }
+.horses .jcarousel-skin-tango .jcarousel-next-disabled-horizontal { cursor: default; background: transparent url(../images/rc-next-disabled.png) no-repeat 0 0; }
+.horses .jcarousel-skin-tango .jcarousel-prev-horizontal {  position: absolute; top: 55px; left: 5px; width: 24px; height: 55px; cursor: pointer; background: transparent url(../images/derby/rc-prev.png) no-repeat 0 0; }
+.horses .jcarousel-skin-tango .jcarousel-prev-disabled-horizontal {  cursor: default; background: transparent url(../images/rc-prev-disabled.png) no-repeat 0 0; }

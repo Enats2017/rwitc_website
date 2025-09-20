@@ -1,0 +1,599 @@
+<?php 
+	 include"header.php";
+?>
+<!DOCTYPE html>
+<html>
+<body>
+
+<style type="text/css">
+	.textp{
+        line-height: 30px;
+        font-size: 16px;
+        color: #5b5b5b;
+    }
+
+    .hclass p{
+        font-size: 60px;
+    }
+
+    h1{
+        margin: unset !important;
+        font-size: 26px!important;
+    }
+
+    @media (max-width: 481px){
+        .hclass p{
+            font-size: 36px;
+        }
+
+        .hclass {
+            display: inline-block !important;
+            font-size: 20px !important;
+            padding: 8px !important;
+        }
+        h1{
+            margin: unset !important;
+            font-size: 18px!important;
+        }
+    }
+    .hclass {
+        text-align: center;
+        display: inline-block;
+        background-color: #11a14e;
+        border-radius: 33px;
+        padding: 11px;
+        vertical-align: middle !important;
+        color: white;
+        margin: 25px;
+    }
+
+</style>    
+	<div class="container-fluid">
+        <div class="row">
+            <div class="text-center">
+                <div class="hclass">
+                    <h1><b>VENUE BOOKING</b></h1>
+                </div>
+            </div>
+        </div>
+    </div>
+	<div class="container" align="justify">
+		<p class="MsoNormal"><b><span style="font-size:9.0pt;line-height:105%;font-family:
+&quot;Arial&quot;,&quot;sans-serif&quot;;"><span style="mso-spacerun:yes">&nbsp;</span><span class="GramE"><u>VENUE BOOKING RATES / CHARGES FOR MEMBERS &amp; NON-MEMBERS
+W.E.F. 1<sup>ST</sup> APRIL 2023.</u></span></span></b><u><o:p></o:p></u></p>
+			<p class="textp"><b>MEMBERS' PAVILION:</b></p>
+		<div style="overflow-x:auto;">
+			<table class="table table-bordered">
+		            <tr>
+		                <th style="border: 1px solid #000">
+		                    <p class="textp">Particulars   - Heads</p>
+		                </th>
+		                <th style="border: 1px solid #000">
+		                   <p class="textp">Basic Price </p>
+		                </th>
+		                <th style="border: 1px solid #000">
+		                   <p class="textp">Charges for Members</p>
+		                </th>
+		                <th style="border: 1px solid #000">
+		                   <p class="textp">Basic Price</p>
+		                </th>
+		                <th style="border: 1px solid #000">
+		                   <p class="textp">Charges for Non-Members</p>
+		                </th>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">11,00,000 </p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">14,00,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp">Hire Charges</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">6,60,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">8,40,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp">Service Charges</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">4,40,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">5,60,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp">GST @ 18%</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">1,98,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">2,52,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000; text-align: center;">
+		                    <p class="textp"><b>Sub Total:-</b></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">12,98,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">16,52,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp">Deposit towards Lawns</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">1,00,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"> 1,00,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000; text-align: center;">
+		                    <p class="textp"><b>Total Amount Payable</b></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">13,98,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">17,52,000</p>
+		                </td>
+		            </tr>
+					<tr>
+		                <td style="border: 1px solid #000; padding: 16px" >
+		                    <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		            </tr>
+					<tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp"><b>Previous Day Decoration charges will be extra</b></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">3,54,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">4,72,000</p>
+		                </td>
+		            </tr>
+	   		</table>
+	   		</div>
+
+        	<p class="textp"><b>FIRST ENCLOSURE :( Only for Evening Functions-Guest Entry only after 6.00 p.m).</b></p>
+        	<div style="overflow-x:auto;">
+			<table class="table table-bordered">
+		            <tr>
+		                <th style="border: 1px solid #000">
+		                    <p class="textp">Particulars   - Heads</p>
+		                </th>
+		                <th style="border: 1px solid #000">
+		                   <p class="textp">Basic Price </p>
+		                </th>
+		                <th style="border: 1px solid #000">
+		                   <p class="textp">Charges for Members</p>
+		                </th>
+		                <th style="border: 1px solid #000">
+		                   <p class="textp">Basic Price</p>
+		                </th>
+		                <th style="border: 1px solid #000">
+		                   <p class="textp">Charges for Non-Members</p>
+		                </th>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">4,00,000 </p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">6,00,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp">Hire Charges</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">2,40,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">3,60,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp">Service Charges</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">1,60,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">2,40,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp">GST @ 18%</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">72,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">1,08,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000; text-align: center;">
+		                    <p class="textp"><b>Sub Total:-</b></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">4,72,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">7,08,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp">Deposit towards Lawns</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">1,00,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"> 1,00,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000 ; text-align: center;">
+		                    <p class="textp"><b>Total Amount Payable</b></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">5,72,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">8,08,000</p>
+		                </td>
+		            </tr>
+					<tr>
+		                <td style="border: 1px solid #000; padding: 16px" >
+		                    <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		            </tr>
+					<tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp"><b>Previous Day Decoration charges will be extra</b></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">1,77,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">2,36,000</p>
+		                </td>
+		            </tr>
+		        
+	   		</table>
+                </div>
+        	<p class="textp"><b>SECOND  ENCLOSURE:</b></p>
+        	<div style="overflow-x:auto;">
+			<table class="table table-bordered">
+		       
+		            <tr>
+		                <th style="border: 1px solid #000">
+		                    <p class="textp">Particulars   - Heads</p>
+		                </th>
+		                <th style="border: 1px solid #000">
+		                   <p class="textp">Basic Price </p>
+		                </th>
+		                <th style="border: 1px solid #000">
+		                   <p class="textp">Charges for Members</p>
+		                </th>
+		                <th style="border: 1px solid #000">
+		                   <p class="textp">Basic Price</p>
+		                </th>
+		                <th style="border: 1px solid #000">
+		                   <p class="textp">Charges for Non-Members</p>
+		                </th>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">6,00,000 </p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">8,00,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp">Hire Charges</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">3,60,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">4,80,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp">Service Charges</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">2,40,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">3,20,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp">GST @ 18%</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">1,08,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">1,44,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000 ;text-align: center;">
+		                    <p class="textp"><b>Sub Total:-</b></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">7,08,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">9,44,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp">Deposit towards Lawns</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">1,00,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"> 1,00,000</p>
+		                </td>
+		            </tr>
+		            <tr>
+		                <td style="border: 1px solid #000; text-align: center;">
+		                    <p class="textp"><b>Total Amount Payable</b></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">8,08,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">10,44,000</p>
+		                </td>
+		            </tr>
+					<tr>
+		                <td style="border: 1px solid #000; padding: 16px" >
+		                    <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		            </tr>
+					<tr>
+		                <td style="border: 1px solid #000">
+		                    <p class="textp"><b>Previous Day Decoration charges will be extra</b></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">2,95,000</p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp"></p>
+		                </td>
+		                <td style="border: 1px solid #000">
+		                   <p class="textp">3,54,000</p>
+		                </td>
+		            </tr>
+                 
+	   		</table>
+	   	</div>
+	</div>
+  
+	<?php 
+		include"footer.php";
+	?>         
+</body>
+</html>

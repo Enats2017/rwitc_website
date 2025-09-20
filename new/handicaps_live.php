@@ -1,0 +1,303 @@
+<?php
+  	include"header.php";
+  	include"config.php";
+require_once("bootstrap.php");
+  	 $date = '';
+  	 if(isset($_GET['date'])){
+        $date = $_GET['date'];
+    }
+     $prospectData = array();
+    $sql = "SELECT UNIX_TIMESTAMP(p.`DATE`) as DATE, p.`SRNO`, p.`NAME` as RACENAME, p.`DAYNARR`, p.`NARRENT`, p.`DISTANCE`, p.`FJOCK`, p.`HTERMS`, p.`RACECAT`, p.`GRADE`, p.`RAISELOWER`, p.`RAISEACP1`, p.`RAISEACP2`, p.`RAISEACP3`, p.`RACETIME1`, p.`RACETIME2`, p.`VOID_HACP`, p.`VOID_ACCP` FROM prospect p   WHERE p.`DATE`='$date' ORDER BY p.`SRNO` ASC ";
+   $result = mysqli_query($conn,$sql);
+   if(mysqli_num_rows($result) > 0 ){
+        while($reportDet = mysqli_fetch_assoc($result)){
+           $prospectData[] = $reportDet;
+        }
+   } 
+   $weightsSRNOList = array();
+    $sql = "SELECT DISTINCT(w.`SRNO`) FROM weights w  WHERE w.`RACEDATE`='$date' AND w.`SRNO`>0 ORDER BY w.`SRNO` ASC ";
+   $result = mysqli_query($conn,$sql);
+   if(mysqli_num_rows($result) > 0 ){
+        while($reportDet1 = mysqli_fetch_assoc($result)){
+          $weightsSRNOList[] = $reportDet1['SRNO'];
+        }
+   } 
+preg_match('/\d\d\d(\d)-(\d\d)-(\d\d)/',$date,$matchDate);
+$fileDate = $matchDate[3].$matchDate[2].$matchDate[1];
+$file = "https://rwitc.com/".DOWNLOADFILE_BASE."/HAN$fileDate.HTM";
+
+   //echo "<pre>";print_r($weightsSRNOList);exit;
+
+
+
+?>
+
+ <style type="text/css">
+	span, a{
+	display: inline-block;
+	text-decoration: none;
+	color: inherit;
+	}
+	.section-head {
+		margin-bottom: 60px;
+	}
+	.section-head h4 {
+	position: relative;
+	padding:0;
+	color:#f91942;
+	line-height: 1;
+	letter-spacing:0.3px;
+	font-size: 34px;
+	font-weight: 700;  
+	text-align:center;
+	text-transform:none;
+	margin-bottom:30px;
+	}
+	.section-head h4:before {
+	content: '';
+	width: 60px;
+	height: 3px;
+	background: #f91942;
+	position: absolute;
+	left: 0px;
+	bottom: -10px;
+	right:0;  
+	margin:0 auto;
+	}
+	.section-head h4 span {
+	font-weight: 700;
+	padding-bottom: 5px;
+	color:#2f2f2f
+	}
+	p.service_text{
+	color:#cccccc !important;
+	font-size:16px;
+	line-height:28px;
+	text-align:center;    
+	}
+	.section-head p, p.awesome_line{
+	color:#818181;
+	font-size:16px;
+	line-height:28px;
+	text-align:center;  
+	}
+	
+	@media (max-width: 500px){
+	.slide{ 
+	/*margin-top: 30px;*/
+	}
+	}
+	@media (min-width: 320px) {
+	.carousel-bg .item {
+	background-size: 564px;
+	min-height: 276px;
+	}  
+	.carousel-indicators {
+	margin-bottom: 27px;
+	}
+	}
+	@media (min-width: 768px) {
+	.carousel-bg .item {
+	background-size: cover !important;
+	/*background-repeat: no-repeat;*/
+	background-position: center;
+	padding-top: 29%;
+	/*min-height: 750px  !important;*/
+	}
+	}
+	@media (min-width: 320px) and (max-width: 767px){
+	#mu-about-us {
+	margin-top: -26px !important;
+	display: inline;
+	float: left;
+	width: 100%;
+	padding: 16px;
+	}
+	}
+	}
+	@media (min-width: 2560px) {
+	.carousel-bg .item {
+	background-size: cover !important;
+	min-height: 447px !important;
+	padding-top: 29%;
+	}
+	}
+	.hclass {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	display: grid;
+	justify-items:center;
+   /* margin-left: 31%;*/
+	color: #ffffff;
+	position: absolute;
+	bottom: 40%;
+	text-align: center;
+	/*width: 120rem;*/
+	}
+	.h1class {
+	font-size: 41px;
+	text-shadow: 0px 11px 4px #08080830;
+	}
+	img {
+	vertical-align: middle;
+	}
+    
+ 	.pageHeading{
+ 		text-align: center;
+ 	}
+ 	#leftArea{
+ 	width: 100%
+ 	}
+ 	h3 {
+    font-family: 'Roboto Condensed', Arial,sans-serif;
+    font-size: 32px;
+    color: #c1c1c1;
+    margin: 10px 0;
+    }
+    
+   .download {
+	    float: right;
+	    color: #000000;
+	    text-align: center;
+	    font-size: 12px;
+	    background: #C8C8BC;
+	    border: 1px solid #C8C8BC;
+	    border-radius: 5px;
+	    padding: 1px 3px;
+    }
+
+	</style>     
+     <div class="container-fluid">
+		<div class="row">
+			<div id="carousel-example-generic" class="carousel-bg carousel slide" data-ride="carousel" style="position: relative;">
+				<div class="item active imgradius" style="background-image: url(img/horse_race2.jpg);filter: invert(2%) brightness(60%);min-height: 280px;"></div>
+				<div class="hclass">
+					<h1 class="h1class"><b>Handicaps</b></h1>
+				</div>
+			</div>
+		</div>
+	</div>
+	<br>
+	<div class="container">
+		<div style="overflow-x:auto;">
+			 <div class="pageHeader">
+                        <div class="pageHeading">
+                            <div class="subHeading"><a class="download" href='<?php echo $file; ?>'>Download Handicaps</a></div>
+                            <div class="subHeading"><?php echo 'ROYAL WESTERN INDIA TURF CLUB.'; ?></div>
+                            <div class="subHeading"><?php echo $prospectData[0]['DAYNARR'] . ", " . date("l jS F Y",$prospectData[0]['DATE']); ?></div>
+                            <h3 class="clearfix">HANDICAPS</h3>
+                            <div class="subHeading">Click on a horse to know its Performance Profile @ RWITC</div>
+                        </div>
+                    </div>
+                    <br />
+                        <?php
+                            $i=0;
+                        foreach ($prospectData as $prospect) {
+                            $sr_noss = $weightsSRNOList[$i];
+                            //$weightsData = $raceObj->getWeightsByDate($date,$weightsSRNOList[$i]);
+                             $weightsData = array();
+                            $sql = "SELECT w.`SRNOCTRL`, UNIX_TIMESTAMP(w.`RACEDATE`) as RACEDATE, w.`WEIGHT`,w.`NAME`,w.`SRNO`,w.`HORSESEQ`,w.`ACCPFLAG`,w.`HRATING`,w.`RAISELOWER`,w.`FRT`, w.`SSBAN`, w.`VOBAN`, w.`MKBAN`, w.`SSREQD`, w.`SHOE`, w.`SHOEDET`, w.`BITSDET`,w.`SORDER`,w.`TRAINERNME`,h.SIRE,h.DAM,h.DAMNAT FROM weights w INNER JOIN hmaster h ON w.`HORSESEQ`=h.`HORSESEQ` WHERE w.`RACEDATE`='$date' AND w.`SRNO`=$sr_noss ORDER BY w.`SORDER` ASC ";
+                          
+                           $result = mysqli_query($conn,$sql);
+                           if(mysqli_num_rows($result) > 0 ){
+                                while($reportDet1 = mysqli_fetch_assoc($result)){
+                                   $weightsData[] = $reportDet1;
+                                }
+                           } 
+                            echo "<table class='table table-bordered'>";
+                            if (count($weightsData) > 0) {
+                                echo "<tr>";
+                                    echo "<th colspan='5' class='darkGrey'>";
+                                        echo $prospect['RACENAME'] . " ({$prospect['NARRENT']})<br />(About)  " . "{$prospect['DISTANCE']} Metres";
+                                         if ($prospect['FJOCK']==1)
+                                                    echo "<br />Foreign Jockeys Eligible";                                    
+                                    echo "</th>";
+                                echo "</tr>";                                    
+                                echo '<tr>'; 
+                                    echo '<th>Horse Name</th>';                    
+                                    echo '<th>Weight</th>';                    
+                                    echo '<th>Rating</th>';                    
+                                    echo '<th>Breeding</th>';                    
+                                    echo '<th>Trainer</th>';                             
+                                echo '</tr>';
+                                $ssBan = $voBan = $mkBan = '';
+                                foreach ($weightsData as $weight) {
+                                    echo '<tr>';
+                                        echo '<td class="alignLeft">'.$weight['SORDER'].' <a href="performanceProfile.php?horseseq='.$weight['HORSESEQ'].'&as_values='.$weight['NAME'].'&q=get-profile">'.$weight['NAME'].'</a></td>';
+                                        if ($weight['WEIGHT'] != '' && (int)$weight['WEIGHT'] != 0) {
+                                            echo '<td>'.$weight['WEIGHT'].'</td>';
+                                        } else {
+                                            echo '<td>-</td>';
+                                        }
+                                        
+                                        if ($weight['HRATING'] == -99) {
+                                            $rating = "-";
+                                        } else {
+                                            $rating = $weight['HRATING'];    
+                                        }
+                                        echo '<td>'.$rating.'</td>';
+                                        $breeding = $weight['SIRE'] . '-<a href="/foalRecords.php?mareName='.urlencode($weight['DAM']).'&damnat='.$weight['DAMNAT'].'">' . $weight['DAM'] .'</a>';
+                                        if ($weight['DAMNAT'] != '') {
+                                            $breeding .= '('.$weight['DAMNAT'].')';
+                                        } 
+                                        echo '<td class="alignLeft">'.$breeding.'</td>';
+                                        echo '<td class="alignLeft">'.$weight['TRAINERNME'].'</td>';
+                                    echo '</tr>';
+                                    if ($weight['SSBAN'] == "Y") {
+                                        $ssBan .= $weight['NAME'].", ";
+                                    }
+                                    if ($weight['VOBAN'] == "Y") {
+                                        $voBan .= $weight['NAME'].", ";
+                                    }
+                                    if ($weight['MKBAN'] == "Y") {
+                                        $mkBan .= $weight['NAME'].", ";
+                                    }  
+                                }
+                                if ($prospect['RAISELOWER'] != 0.0) {
+                                    echo "<tr>";
+                                        echo "<td colspan='5'>";
+                                            if ($prospect['RAISELOWER']>0) {
+                                                echo "Weights raised by " . abs($prospect['RAISELOWER']) ." kgs.";
+                                            } else if ($prospect['RAISELOWER']<0) {
+                                                echo "Weights lowered by " . abs($prospect['RAISELOWER']) ." kgs.";
+                                            } else if($prospect['RAISELOWER'] == 0.0) {
+                                                echo "&nbsp;";
+                                            } 
+                                        echo "</td>";
+                                    echo "</tr>";
+                                }
+                                if (trim($prospect['VOID_HACP']) == "Y") {
+                                    echo "<tr>";
+                                        echo "<td colspan='5'><b>THE ABOVE RACE HAS BEEN DECLARED VOID AT ENTRY STAGE</b></td>";
+                                    echo "<tr>";                                        
+                                }
+                                if (trim($ssBan) !== "") {
+                                    echo "<tr>";
+                                        echo "<td colspan='5' class='alignLeft' style='padding-left:5px;'><b>SS Ban:</b> $ssBan</td>";
+                                    echo "<tr>";                                        
+                                }
+                                if (trim($voBan) !== "") {
+                                    echo "<tr>";
+                                        echo "<td colspan='5' class='alignLeft' style='padding-left:5px;'><b>Vet Ban:</b> $voBan</td>";
+                                    echo "<tr>";                                        
+                                }if (trim($mkBan) !== "") {
+                                    echo "<tr>";
+                                        echo "<td colspan='5' class='alignLeft' style='padding-left:5px;'><b>MK Ban:</b> $mkBan</td>";
+                                    echo "<tr>";                                        
+                                }                                
+                            }
+                            echo "</table><br />";        
+                            $i++;                   
+                        }
+
+						if($_GET['date'] == '2021-12-05') {
+                          echo "<b>The Star Admiral Plate, The Welcome Trophy, The Welcome Cup have been declared void at entry stage.</b>";
+                        }
+                        ?>
+		 </div>
+	</div>   
+<?php 
+	include"footer.php";
+?>  
